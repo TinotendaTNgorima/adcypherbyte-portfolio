@@ -20,3 +20,89 @@ body { background-color: #ffffff !important; }
 .nav-band nav a.navbutton:hover { background: #2678ff !important; }
 @media (max-width: 800px) { .site-header .topbar { min-height: 72px; height: auto; padding: 12px 20px; } .nav-band nav { justify-content: center; flex-wrap: wrap; padding: 0 10px; } .nav-band nav a { min-height: 46px; padding: 0 13px; font-size: 12px; } .nav-band nav a.navbutton { margin: 5px 8px; } }
 @media (max-width: 520px) { .nav-band nav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; } .nav-band nav a { flex: 0 0 auto; padding: 0 12px; font-size: 11px; } .nav-band nav a.navbutton { margin: 4px 8px; } }
+
+
+/* Technology logo marquee: isolated homepage section; does not alter other page styling. */
+.technology-strip{position:relative;width:100%;padding:34px 0 22px;background:#fff;border-top:1px solid #edf0f5;border-bottom:1px solid #edf0f5;overflow:hidden}
+.technology-strip-inner{max-width:1240px;margin:0 auto;padding:0 28px;position:relative}
+.technology-strip-heading{text-align:center;color:#8792a3;font-size:10px;font-weight:800;letter-spacing:.2em;margin:0 0 22px}
+.technology-marquee{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%)}
+.technology-track{display:flex;align-items:center;width:max-content;gap:72px;animation:technology-scroll 38s linear infinite;will-change:transform}
+.technology-logo{height:76px;min-width:180px;display:flex;align-items:center;justify-content:center;gap:13px;color:#858b96;filter:grayscale(1);opacity:.78;transition:filter .2s ease,opacity .2s ease,transform .2s ease;white-space:nowrap}
+.technology-logo:hover{filter:grayscale(0);opacity:1;transform:translateY(-2px)}
+.technology-logo img{display:block;width:42px;height:42px;object-fit:contain}
+.technology-logo span{font-family:'Manrope','DM Sans',sans-serif;font-size:23px;font-weight:750;letter-spacing:-.04em}
+.technology-pause{position:absolute;right:27px;bottom:7px;width:34px;height:34px;border:0;border-radius:50%;background:#f1f4f8;color:#64748b;display:grid;place-items:center;cursor:pointer;font-size:15px;z-index:2}
+.technology-pause:hover{background:#e5edfb;color:#155eef}
+.technology-pause .play-symbol{display:none;font-size:12px}
+.technology-pause[aria-pressed="true"] .pause-symbol{display:none}
+.technology-pause[aria-pressed="true"] .play-symbol{display:inline}
+.technology-strip.is-paused .technology-track{animation-play-state:paused}
+.technology-disclaimer{max-width:1160px;margin:8px auto 0;padding:0 28px;text-align:center;color:#9aa3b1;font-size:9px;letter-spacing:.02em}
+@keyframes technology-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.technology-strip{padding:27px 0 22px}.technology-track{gap:42px;animation-duration:30s}.technology-logo{min-width:145px;height:62px;gap:9px}.technology-logo img{width:32px;height:32px}.technology-logo span{font-size:18px}.technology-strip-inner{padding:0 14px}.technology-pause{right:14px;bottom:2px}.technology-disclaimer{padding:0 16px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.technology-track{animation:none}.technology-marquee{overflow-x:auto;mask-image:none;-webkit-mask-image:none}}
+
+
+/* Careers page */
+.careers-hero{max-width:var(--max);margin:auto;padding:72px 24px 70px;display:grid;grid-template-columns:1.03fr .97fr;gap:48px;align-items:center}
+.careers-hero h1{font:800 clamp(43px,6vw,70px)/1.06 'Manrope',sans-serif;letter-spacing:-.055em;color:var(--navy);margin:18px 0}
+.careers-hero h1 span{color:var(--blue)}
+.careers-hero-copy>p{font-size:17px;color:var(--muted);max-width:560px}
+.careers-hero-photo{height:440px;position:relative;border-radius:20px;overflow:hidden;background:#eaf1ff;box-shadow:var(--shadow)}
+.careers-hero-photo>img{width:100%;height:100%;object-fit:cover}
+.photo-caption{position:absolute;left:20px;right:20px;bottom:20px;background:rgba(16,42,86,.9);color:#fff;padding:16px 19px;border-radius:12px;display:flex;flex-direction:column}
+.photo-caption strong{font:700 18px 'Manrope'}
+.photo-caption span{font-size:12px;color:#d9e6ff}
+.careers-hero-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:42px;font-size:9px;letter-spacing:.15em;font-weight:800;color:#7b879b}
+.careers-hero-note i{height:4px;width:4px;background:var(--electric);border-radius:50%}
+.careers-intro{display:grid;grid-template-columns:.9fr 1.1fr;gap:54px;align-items:center}
+.careers-intro-image{height:420px;border-radius:16px;overflow:hidden}
+.careers-intro-image img,.career-culture img{width:100%;height:100%;object-fit:cover}
+.careers-intro p,.career-culture p{color:var(--muted)}
+.career-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.career-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 5px 20px rgba(16,42,86,.045);transition:transform .2s,box-shadow .2s}
+.career-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.career-card>img{width:100%;height:190px;object-fit:cover;display:block;background:#edf3ff}
+.career-card-body{padding:22px}
+.career-tag{font-size:9px;letter-spacing:.15em;font-weight:800;color:var(--blue)}
+.career-card h3{font:750 19px 'Manrope',sans-serif;color:var(--navy);margin:8px 0}
+.career-card p,.career-card li{font-size:12px;color:var(--muted)}
+.career-card h4{font:700 12px 'Manrope';color:var(--navy);margin:18px 0 7px}
+.career-card ul{padding-left:17px;margin:0;display:grid;gap:6px}
+.career-card .career-skills{padding-top:12px;border-top:1px solid var(--line);margin:15px 0 0}
+.career-card .career-skills b{color:var(--navy)}
+.career-culture{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+.career-culture img{height:340px;border-radius:16px}
+.career-apply-band{background:linear-gradient(120deg,#102a56,#173e79);color:#fff;padding:70px 0}
+.career-apply-inner{display:grid;grid-template-columns:1fr .85fr;gap:60px;align-items:start}
+.career-apply-inner h2{font:800 clamp(30px,4vw,43px)/1.15 'Manrope',sans-serif;letter-spacing:-.04em;margin:12px 0;color:#fff}
+.career-apply-inner>div>p{color:#d6e3f8;max-width:550px}
+.career-apply-inner .eyebrow{color:#9fc2ff}
+.apply-note{font-size:12px;border-left:3px solid #78aaff;padding-left:13px;margin-top:24px}
+.career-apply-form{background:#fff;color:var(--ink);border-radius:15px;padding:25px;display:grid;gap:13px;box-shadow:0 18px 50px rgba(0,0,0,.15)}
+.career-apply-form label{font-size:11px;font-weight:700;color:#34425b;display:grid;gap:6px}
+.career-apply-form input,.career-apply-form select,.career-apply-form textarea{width:100%;border:1px solid #cbd5e1;border-radius:7px;padding:11px 12px;font:13px 'DM Sans',sans-serif;background:#fff;color:var(--ink)}
+.career-apply-form input:focus,.career-apply-form select:focus,.career-apply-form textarea:focus{outline:2px solid #dbeafe;border-color:var(--blue)}
+.career-apply-form textarea{resize:vertical}
+.form-disclaimer{font-size:10px;color:var(--muted);margin:0}
+.tech-news-widget{position:fixed;right:0;top:42%;z-index:1000;font-family:'DM Sans',sans-serif}
+.tech-news-toggle{display:flex;align-items:center;gap:9px;background:var(--navy);color:#fff;border:0;border-radius:10px 0 0 10px;padding:13px 15px;box-shadow:0 8px 25px rgba(16,42,86,.22);font:700 12px 'DM Sans',sans-serif;cursor:pointer;writing-mode:horizontal-tb}
+.news-pulse{width:8px;height:8px;border-radius:50%;background:#53d69a;box-shadow:0 0 0 4px rgba(83,214,154,.14);flex:0 0 auto}
+.news-toggle-mark{font-size:18px;line-height:12px}
+.tech-news-panel{position:absolute;right:0;top:48px;width:min(365px,calc(100vw - 28px));max-height:min(76vh,680px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px 0 0 14px;box-shadow:0 18px 55px rgba(16,42,86,.2);padding:20px}
+.tech-news-panel[hidden]{display:none}
+.tech-news-head{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.tech-news-head h2{font:750 19px 'Manrope';color:var(--navy);margin:5px 0}
+.tech-news-close{border:0;background:#f0f4fa;color:var(--navy);border-radius:50%;width:30px;height:30px;font-size:20px;cursor:pointer}
+.tech-news-intro{font-size:11px;color:var(--muted);margin:5px 0 14px}
+.news-source-card{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);text-decoration:none}
+.news-source-card:hover strong{color:var(--blue)}
+.news-source-icon{width:38px;height:38px;border-radius:9px;background:#edf4ff;color:var(--navy);display:grid;place-items:center;font-size:10px;font-weight:800;flex:0 0 auto}
+.news-source-card>span:nth-child(2){display:grid;gap:2px;flex:1}
+.news-source-card strong{font-size:12px;color:var(--navy)}
+.news-source-card small{font-size:10px;color:var(--muted);line-height:1.35}
+.news-source-card>b{font-size:13px;color:var(--blue)}
+.news-live-note{border-top:1px solid var(--line);padding-top:12px;margin-top:4px;display:flex;align-items:center;gap:9px;font-size:9px;color:var(--muted)}
+@media(max-width:900px){.career-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.careers-hero{gap:28px}.career-apply-inner{gap:30px}}
+@media(max-width:700px){.careers-hero,.careers-intro,.career-culture,.career-apply-inner{grid-template-columns:1fr}.careers-hero{padding-top:48px}.careers-hero-photo{height:300px}.careers-intro-image{height:270px}.career-grid{grid-template-columns:1fr}.career-culture img{height:260px}.career-apply-band{padding:48px 0}.tech-news-widget{top:auto;bottom:18px}.tech-news-panel{top:auto;bottom:48px;border-radius:14px 0 0 14px;max-height:72vh}.tech-news-toggle{padding:12px 14px}}

@@ -7,3 +7,15 @@ function card(p){return `<article class="project-card"><div class="project-image
 function videoCard(p,id){return `<article class="video-card"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}" title="${safe(p.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><div class="video-meta"><h3>${safe(p.title)}</h3><p>${safe(p.description||'Featured video')}</p></div></article>`}
 async function load(){const projectsEl=$('projects'),videosEl=$('videos-grid');if(!projectsEl&&!videosEl)return;try{const r=await fetch(API);if(!r.ok)throw Error();const data=await r.json();const projects=data.filter(p=>!p.youtube_url);const videos=data.filter(p=>p.youtube_url&&ytId(p.youtube_url));if(projectsEl)projectsEl.innerHTML=projects.length?projects.map(card).join(''):'<div class="empty-state">Projects will be added here as they are published.</div>';if(videosEl)videosEl.innerHTML=videos.length?videos.map(p=>videoCard(p,ytId(p.youtube_url))).join(''):'<div class="empty-state">Featured videos will appear here when published.</div>'}catch(e){if(projectsEl)projectsEl.innerHTML='<div class="empty-state">Portfolio content could not load. Please check the site API and database configuration.</div>';if(videosEl)videosEl.innerHTML='<div class="empty-state">Video content is temporarily unavailable.</div>'}}
 load();
+
+// Accessible pause/play control for the homepage technology logo marquee.
+const technologyPause=document.getElementById('technology-pause');
+const technologyMarquee=document.getElementById('technology-marquee');
+if(technologyPause&&technologyMarquee){
+  technologyPause.addEventListener('click',()=>{
+    const paused=technologyPause.getAttribute('aria-pressed')==='true';
+    technologyPause.setAttribute('aria-pressed',String(!paused));
+    technologyPause.setAttribute('aria-label',paused?'Pause technology logo movement':'Play technology logo movement');
+    technologyMarquee.closest('.technology-strip').classList.toggle('is-paused',!paused);
+  });
+}

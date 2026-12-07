@@ -24,3 +24,10 @@ The existing Cloudflare Pages Functions API, D1 schema, project management inter
 5. Confirm the Cloudflare Access policy still protects `/portfolio/admin*` and `/portfolio/api/admin*`.
 
 The contact form opens the visitor's email application with a pre-filled message to `info@adcypherbyte.com`; it does not store enquiries in a database.
+
+
+## Careers and technology news update
+
+- Added `/portfolio/careers` with role summaries, responsibilities, illustrative photos and an email-based expression-of-interest form.
+- Added a floating IT News panel across public-facing pages. It links to live publisher/advisory pages; headlines are supplied by those publishers and are not cached on this site.
+- Career enquiries are prepared as an email to `info@adcypherbyte.com`. Applicants must attach their CV or résumé manually before sending.
